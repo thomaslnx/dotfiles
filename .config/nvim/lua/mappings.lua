@@ -12,6 +12,15 @@ map("n", "<leader>qc", "<cmd>cclose<cr>", { desc = "Close quickfix" })
 
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 
+-- Diagnostics window
+map("n", "<leader>d", function()
+  vim.diagnostic.open_float {
+    scope = "line",
+    source = true,
+    border = "rounded",
+  }
+end, { desc = "Show line diagnostics" })
+
 -- Nvim DAP
 map("n", "<Leader>dl", "<cmd>lua require'dap'.step_into()<CR>", { desc = "Debugger step into" })
 map("n", "<Leader>dj", "<cmd>lua require'dap'.step_over()<CR>", { desc = "Debugger step over" })
